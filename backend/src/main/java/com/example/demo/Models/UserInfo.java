@@ -1,6 +1,4 @@
-package com.example.demo.Models;
-
-import org.springframework.stereotype.Component;
+package com.example.demo.models;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

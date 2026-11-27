@@ -1,8 +1,8 @@
-package com.example.demo.Repository;
+package com.example.demo.repository;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import com.example.demo.Models.UserInfo;
+import com.example.demo.models.UserInfo;
 
 @Repository
 public interface UserRepository extends JpaRepository<UserInfo, Integer>{

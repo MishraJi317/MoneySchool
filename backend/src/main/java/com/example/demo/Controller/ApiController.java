@@ -1,13 +1,13 @@
-package com.example.demo.Controller;
+package com.example.demo.controller;
 
 import java.io.IOException;
 import org.springframework.web.reactive.function.client.WebClient;
 
-import com.example.demo.DTO.ContextDTO;
-import com.example.demo.Models.Persona;
-import com.example.demo.Models.UserInfo;
-import com.example.demo.Service.PersonaService;
-import com.example.demo.Service.UserService;
+import com.example.demo.dto.ContextDTO;
+import com.example.demo.models.Persona;
+import com.example.demo.models.UserInfo;
+import com.example.demo.service.PersonaService;
+import com.example.demo.service.UserService;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -20,8 +20,6 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-
-import reactor.core.publisher.Mono;
 
 
 @RestController

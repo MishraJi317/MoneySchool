@@ -1,12 +1,10 @@
-package com.example.demo.Service;
-
-import java.util.Optional;
+package com.example.demo.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.example.demo.Models.Persona;
-import com.example.demo.Repository.PersonaRepository;
+import com.example.demo.models.Persona;
+import com.example.demo.repository.PersonaRepository;
 
 
 @Service
