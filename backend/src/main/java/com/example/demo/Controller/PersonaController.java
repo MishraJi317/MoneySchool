@@ -25,9 +25,9 @@ public class PersonaController {
 
 
     @PostMapping("/persona")
-    public ResponseEntity<String> generatePersona( @Valid @RequestBody PersonaRequest request){
+    public ResponseEntity<PersonaResponse> generatePersona(@Valid @RequestBody PersonaRequest request){
         PersonaResponse response = personaService.generatePersona(request);
-        return ResponseEntity.ok(status);
+        return ResponseEntity.ok(response);
     }
 
 }
