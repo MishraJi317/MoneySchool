@@ -3,9 +3,7 @@ package com.example.demo.controller;
 
 import com.example.demo.dto.persona.PersonaRequest;
 import com.example.demo.dto.persona.PersonaResponse;
-import com.moneyschool.backend.dto.persona.PersonaRequest;
-import com.moneyschool.backend.dto.persona.PersonaResponse;
-import com.moneyschool.backend.service.PersonaService;
+import com.example.demo.service.PersonaService;
 
 import jakarta.validation.Valid;
 
@@ -19,11 +17,12 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("api/v1/Personas")
 public class PersonaController {
 
-    public final PersonaController personaController;
+    public final PersonaService personaService;
 
-    public PersonaController(PersonaController personaController) {
-        this.personaController = personaController;
+    public PersonaController(PersonaService personaService) {
+        this.personaService = personaService;
     }
+
 
     @PostMapping("/persona")
     public ResponseEntity<String> generatePersona( @Valid @RequestBody PersonaRequest request){
