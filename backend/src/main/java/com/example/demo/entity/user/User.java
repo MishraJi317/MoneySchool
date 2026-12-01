@@ -1,15 +1,15 @@
-package com.example.demo.entity;
+package com.example.demo.entity.user;
 
 
+import com.example.demo.entity.base.BaseEntity;
 import jakarta.persistence.*;
 
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Table(name = "users")
-public class User {
+public class User extends BaseEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -37,24 +37,6 @@ public class User {
 	)
 	@Column(name = "language", nullable = false, length = 50)
 	private List<String> preferredLanguages = new ArrayList<>();
-
-	@Column(nullable = false, updatable = false)
-	private Instant createdAt;
-
-	@Column(nullable = false)
-	private Instant updatedAt;
-
-	@PrePersist
-	protected void onCreate(){
-		Instant now = Instant.now();
-		this.createdAt = now;
-		this.updatedAt = now;
-	}
-
-	@PreUpdate
-	protected void onUpdate(){
-		this.updatedAt = Instant.now();
-	}
 
 	protected User(){}
 
@@ -97,11 +79,4 @@ public class User {
 		return  List.copyOf(preferredLanguages);
 	}
 
-	public Instant getCreatedAt() {
-		return createdAt;
-	}
-
-	public Instant getUpdatedAt() {
-		return updatedAt;
-	}
 }
