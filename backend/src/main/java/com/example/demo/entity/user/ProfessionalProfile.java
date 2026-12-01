@@ -2,7 +2,7 @@ package com.example.demo.entity.user;
 
 import com.example.demo.entity.base.BaseEntity;
 import jakarta.persistence.*;
-import java.time.Instant;
+
 import java.util.Objects;
 
 @Entity
@@ -30,26 +30,16 @@ public class ProfessionalProfile extends BaseEntity {
     @Column(length = 100)
     private String education;
 
-    @Column(nullable = false,updatable = false)
-    private Instant createdAt;
-
-    @Column(nullable = false)
-    private Instant updatedAt;
-
     public ProfessionalProfile(Integer id,
                                User user,
                                String occupation,
                                String industry,
-                               String education,
-                               Instant createdAt,
-                               Instant updatedAt) {
+                               String education) {
         this.id = id;
         this.user = user;
         this.occupation = occupation;
         this.industry = industry;
         this.education = education;
-        this.createdAt = createdAt;
-        this.updatedAt = updatedAt;
     }
 
     public void updateProfile(String occupation,
