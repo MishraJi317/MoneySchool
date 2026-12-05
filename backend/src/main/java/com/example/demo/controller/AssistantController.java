@@ -1,6 +1,6 @@
 package com.example.demo.controller;
 
-import com.example.demo.dto.assistant.AssitantResponse;
+import com.example.demo.dto.assistant.AssistantResponse;
 import com.example.demo.service.AssistantService;
 import com.example.demo.dto.assistant.*;
 import jakarta.validation.Valid;
@@ -23,9 +23,9 @@ public class AssistantController {
 
 
     @PostMapping("/chat")
-    public ResponseEntity<AssitantResponse> chat(
-            @Valid @RequestBody AssitantRequest request){
-        AssitantResponse response = assistantService.
+    public ResponseEntity<AssistantResponse> chat(
+            @Valid @RequestBody AssistantRequest request){
+        AssistantResponse response = assistantService.
                 chat(request);
 
         return ResponseEntity.ok(response);
