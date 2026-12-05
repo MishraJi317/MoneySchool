@@ -5,7 +5,7 @@ import com.example.demo.enums.HealthStatus;
 public record HealthResponse(
 
         String service,
-        HealthStatus status
+        HealthStatus status,
         Long responseTimeMs
 
 ) {

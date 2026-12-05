@@ -1,9 +1,9 @@
 package com.example.demo.service;
 
 import com.example.demo.entity.user.User;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
+import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.node.ObjectNode;
 
 @Service
@@ -26,6 +26,7 @@ public class HealthService {
 
     public String generatePersona(User user){
         ObjectNode profile = mapper.valueToTree(user);
+        return profile.toString();
     }
 
     public String getAgentStatus() {

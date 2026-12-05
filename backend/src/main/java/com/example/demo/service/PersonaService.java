@@ -5,6 +5,7 @@ import com.example.demo.dto.persona.PersonaResponse;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Service;
 
+import com.example.demo.entity.persona.Persona;
 import com.example.demo.repository.PersonaRepository;
 
 
