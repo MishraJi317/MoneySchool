@@ -34,6 +34,7 @@ public class Asset extends BaseEntity {
 
     protected Asset() {}
 
+    // Only FinancialProfile creates children, keeping the association consistent.
     Asset(FinancialProfile financialProfile, AssetType type, String name, BigDecimal currentValue) {
         this.financialProfile = Objects.requireNonNull(financialProfile, "Financial profile is required");
         updateDetails(type, name, currentValue);
@@ -47,6 +48,7 @@ public class Asset extends BaseEntity {
         this.currentValue = currentValue;
     }
 
+    // Called only when the owning profile removes this child.
     void detachFromProfile() { this.financialProfile = null; }
 
     public Integer getId() { return id; }

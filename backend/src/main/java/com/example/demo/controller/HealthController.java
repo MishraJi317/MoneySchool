@@ -1,25 +1,22 @@
 package com.example.demo.controller;
 
+
+import com.example.demo.dto.health.HealthResponse;
+import com.example.demo.enums.HealthStatus;
 import com.example.demo.service.HealthService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("api/v1/health")
+@RequestMapping("/api/v1/health")
 public class HealthController {
-
-    private final HealthService healthService;
-
-
-    public HealthController(HealthService healthService) {
-        this.healthService = healthService;
-    }
-
+    private final HealthService service;
+    public HealthController(HealthService service) { this.service = service; }
     @GetMapping("/agent")
-    public ResponseEntity<String> getAgentStatus(){
-        String status = healthService.getAgentStatus();
-        return ResponseEntity.ok(status);
+    public ResponseEntity<HealthResponse> getAgentStatus() {
+        var response = service.getAgentStatus();
+        return ResponseEntity.status(response.status() == HealthStatus.UP
+                ? HttpStatus.OK : HttpStatus.SERVICE_UNAVAILABLE).body(response);
     }
 }

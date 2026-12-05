@@ -43,10 +43,19 @@ public class Loan extends BaseEntity {
 
     protected Loan() {}
 
-    // Only FinancialProfile creates children, keeping the association consistent.
-    Loan(FinancialProfile financialProfile, LoanType type, BigDecimal principalAmount, BigDecimal outstandingAmount, BigDecimal annualInterest, BigDecimal monthlyEmi, Integer remainingTenureMonths) {
+    Loan(FinancialProfile financialProfile, 
+        LoanType type, BigDecimal principalAmount, 
+        BigDecimal outstandingAmount, 
+        BigDecimal annualInterest, 
+        BigDecimal monthlyEmi,
+        Integer remainingTenureMonths) {
         this.financialProfile = Objects.requireNonNull(financialProfile, "Financial profile is required");
-        updateDetails(type, principalAmount, outstandingAmount, annualInterest, monthlyEmi, remainingTenureMonths);
+        updateDetails(type, 
+            principalAmount, 
+            outstandingAmount, 
+            annualInterest, 
+            monthlyEmi, 
+            remainingTenureMonths);
     }
 
     public void updateDetails(LoanType type, BigDecimal principalAmount, BigDecimal outstandingAmount, BigDecimal annualInterest, BigDecimal monthlyEmi, Integer remainingTenureMonths) {

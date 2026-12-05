@@ -34,13 +34,17 @@ public class Liability extends BaseEntity {
 
     protected Liability() {}
 
-    // Only FinancialProfile creates children, keeping the association consistent.
-    Liability(FinancialProfile financialProfile, LiabilityType type, String description, BigDecimal outstandingAmount) {
+    public Liability(FinancialProfile financialProfile, 
+        LiabilityType type, 
+        String description, 
+        BigDecimal outstandingAmount) {
         this.financialProfile = Objects.requireNonNull(financialProfile, "Financial profile is required");
         updateDetails(type, description, outstandingAmount);
     }
 
-    public void updateDetails(LiabilityType type, String description, BigDecimal outstandingAmount) {
+    public void updateDetails(LiabilityType type, 
+        String description, 
+        BigDecimal outstandingAmount) {
         if (type == null) throw new IllegalArgumentException("Type is required");
         outstandingAmount = FinancialAmounts.optionalNonNegative(outstandingAmount, "outstandingAmount");
         this.type = type;
@@ -48,7 +52,6 @@ public class Liability extends BaseEntity {
         this.outstandingAmount = outstandingAmount;
     }
 
-    // Called only when the owning profile removes this child.
     void detachFromProfile() { this.financialProfile = null; }
 
     public Integer getId() { return id; }

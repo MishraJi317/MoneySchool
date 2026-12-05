@@ -4,10 +4,10 @@ package com.example.demo.entity.financial;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-final class FinancialAmounts {
+public final class FinancialAmounts {
     private FinancialAmounts() {}
 
-    static BigDecimal optionalNonNegative(BigDecimal value, String field) {
+    public static BigDecimal optionalNonNegative(BigDecimal value, String field) {
         if (value == null) return null;
         if (value.signum() < 0) {
             throw new IllegalArgumentException(field + " cannot be negative");
@@ -24,12 +24,12 @@ final class FinancialAmounts {
         return normalized;
     }
 
-    static BigDecimal requiredNonNegative(BigDecimal value, String field) {
+    public static BigDecimal requiredNonNegative(BigDecimal value, String field) {
         if (value == null) throw new IllegalArgumentException(field + " is required");
         return optionalNonNegative(value, field);
     }
 
-    static Integer optionalNonNegativeInteger(Integer value, String field) {
+    public static Integer optionalNonNegativeInteger(Integer value, String field) {
         if (value != null && value < 0) {
             throw new IllegalArgumentException(field + " cannot be negative");
         }
